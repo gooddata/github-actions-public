@@ -112,12 +112,15 @@ runs:
         pr-number: ${{steps.pr_number.outputs.pr_number}}
     - name: Slack notify on failure
       if: ${{ steps.python.outputs.build_status != 'SUCCESS' && inputs.slack-channel != '' }}
-      uses: slackapi/slack-github-action@v1.26.0
+      uses: slackapi/slack-github-action@v4.1.0
       with:
-        channel-id: ${{ inputs.slack-channel }}
-        slack-message: ${{ steps.result-comment.outputs.result_comment }}
-      env:
-        SLACK_BOT_TOKEN: ${{ inputs.slack-token }}
+        method: chat.postMessage
+        token: ${{ inputs.slack-token }}
+        payload: |
+          {
+            "channel": ${{ toJSON(inputs.slack-channel) }},
+            "text": ${{ toJSON(steps.result-comment.outputs.result_comment) }}
+          }
     - name: Fail if Jenkins job failed
       if: ${{ steps.python.outputs.build_status != 'SUCCESS' }}
       uses: actions/github-script@v7
