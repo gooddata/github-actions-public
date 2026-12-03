@@ -52,7 +52,7 @@ runs:
         echo "${{ steps.cert-from-vault.outputs.private_key }}" >> cert.pem
       shell: bash
     - name: Setup python
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version: "3.12"
     - name: Install modules
@@ -123,6 +123,6 @@ runs:
           }
     - name: Fail if Jenkins job failed
       if: ${{ steps.python.outputs.build_status != 'SUCCESS' }}
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         script: core.setFailed("${{ steps.result-comment.outputs.result_comment }}")

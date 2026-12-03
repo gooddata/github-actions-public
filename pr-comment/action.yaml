@@ -47,7 +47,7 @@ runs:
   steps:
     - name: Get dynamic GitHub token
       id: secrets
-      uses: hashicorp/vault-action@v3
+      uses: hashicorp/vault-action@v4
       with:
         method: jwt
         path: ${{ inputs.vault-auth-path }}
@@ -57,7 +57,7 @@ runs:
           ${{ inputs.vault-path-dynamic-token }} token | GITHUB_TOKEN ;
     - name: Add PR comment
       if: ${{ steps.secrets.outcome == 'success' }}
-      uses: actions/github-script@v7
+      uses: actions/github-script@v9
       with:
         github-token: ${{ env.GITHUB_TOKEN }}
         script: |

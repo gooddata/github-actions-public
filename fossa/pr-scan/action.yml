@@ -32,7 +32,7 @@ runs:
     - name: Get CodeArtifact token
       uses: gooddata/github-actions-public/codeartifact/get-token@master
     - name: Set up Maven settings
-      uses: s4u/maven-settings-action@v4.0.0
+      uses: s4u/maven-settings-action@v4.1.0
       with:
         servers: |
           [{
