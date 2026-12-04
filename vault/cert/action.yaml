@@ -42,7 +42,7 @@ runs:
   using: "composite"
   steps:
     - name: Login into Vault
-      uses: hashicorp/vault-action@v3
+      uses: hashicorp/vault-action@v4
       with:
         exportToken: true
         method: jwt
